@@ -4,314 +4,516 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LOA Batch 8 Auditions</title>
+    <meta name="theme-color" content="#080806" />
+    <title>League Of Aces Auditions</title>
     <meta name="description"
-        content="A private call for exceptional movement artists ready to earn their place among the Aces." />
-    <meta property="og:title" content="LOA | League of Aces — Batch 8 Auditions" />
+        content="A private call for exceptional movement artists ready to earn their place among the Aces. Apply for League of Aces Batch 8 auditions in Iligan City." />
+    <meta property="og:title" content="League Of Aces Auditions" />
     <meta property="og:description" content="Movement begins with intention. Apply for Batch 8 auditions." />
     <meta property="og:type" content="website" />
+    <link rel="preload" as="image" type="image/webp" href="./assets/audition-dancer.webp"
+        imagesrcset="./assets/audition-dancer-mobile.webp 768w, ./assets/audition-dancer.webp 1024w"
+        imagesizes="(max-width: 860px) 100vw, 62vw" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="./style.css" />
+    <script>
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('is-loading');
+        }
+    </script>
 </head>
 
 <body>
-    <!-- Splash Screen -->
-    <div id="splash-screen" class="splash-screen" role="button" tabindex="0"
-        aria-label="Enter the League of Aces Batch 8 audition experience">
-        <div class="splash-glow"></div>
-        <div class="splash-mark" aria-hidden="true"><span>LOA</span></div>
-        <div class="splash-copy">
-            <p>League of Aces · Batch 8</p>
-            <h1>Movement begins<br />with <em>intention.</em></h1>
-        </div>
-        <div class="splash-enter">
-            <span class="splash-orbit"><i></i></span>
-            <strong>Touch to enter</strong>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Short Calligraphic VIII Loading Screen -->
+    <div class="page-loader" id="page-loader" aria-hidden="true">
+        <div class="page-loader-inner">
+            <svg class="calligraphy-viii" viewBox="0 0 360 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="ink-gold" x1="12%" y1="0%" x2="88%" y2="100%">
+                        <stop offset="0%" stop-color="#faf0d2" />
+                        <stop offset="48%" stop-color="#d4af62" />
+                        <stop offset="100%" stop-color="#8f6b29" />
+                    </linearGradient>
+                    <filter id="ink-glow" x="-15%" y="-15%" width="130%" height="130%">
+                        <feGaussianBlur stdDeviation="2.2" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <g stroke="url(#ink-gold)" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-glow)">
+                    <!-- V: entry flourish, bold downstroke, hairline upstroke + exit swash -->
+                    <path class="ink-stroke ink-thin s1" pathLength="100" d="M 76 44 C 81 36, 87 35, 93 38" />
+                    <path class="ink-stroke ink-bold s2" pathLength="100" d="M 92 38 C 98 66, 106 96, 114 122" />
+                    <path class="ink-stroke ink-thin s3" pathLength="100"
+                        d="M 114 122 C 132 92, 150 62, 164 36 C 168 29, 175 29, 178 34" />
+
+                    <!-- First I -->
+                    <path class="ink-stroke ink-thin s4" pathLength="100" d="M 183 42 C 188 37, 194 36, 200 38" />
+                    <path class="ink-stroke ink-bold s5" pathLength="100" d="M 194 38 C 190 64, 184 94, 179 121" />
+                    <path class="ink-stroke ink-thin s6" pathLength="100" d="M 172 122 C 177 123, 183 122, 189 117" />
+
+                    <!-- Second I -->
+                    <path class="ink-stroke ink-thin s7" pathLength="100" d="M 223 42 C 228 37, 234 36, 240 38" />
+                    <path class="ink-stroke ink-bold s8" pathLength="100" d="M 234 38 C 230 64, 224 94, 219 121" />
+                    <path class="ink-stroke ink-thin s9" pathLength="100" d="M 212 122 C 217 123, 223 122, 229 117" />
+
+                    <!-- Third I -->
+                    <path class="ink-stroke ink-thin s10" pathLength="100" d="M 263 42 C 268 37, 274 36, 280 38" />
+                    <path class="ink-stroke ink-bold s11" pathLength="100" d="M 274 38 C 270 64, 264 94, 259 121" />
+                    <path class="ink-stroke ink-thin s12" pathLength="100" d="M 252 122 C 257 123, 263 122, 269 117" />
+
+                    <!-- Signature calligraphy swash beneath VIII -->
+                    <path class="ink-stroke ink-swash s13" pathLength="100"
+                        d="M 88 138 C 142 147, 222 135, 286 125 C 296 123, 303 126, 298 132" />
+                </g>
+            </svg>
         </div>
     </div>
 
-    <!-- Main Experience -->
-    <main id="main-experience" class="main-experience waiting">
-        <section class="hero compact-hero parallax-section" id="home" data-parallax>
-            <div class="hero-image" id="hero-image-container">
-                <img id="hero-dancer-img" src="./assets/audition-dancer.png"
-                    alt="Dancer in a champagne satin gown moving across a dark stage" />
+    <div id="home">
+        <section class="hero parallax-section" data-parallax aria-labelledby="hero-heading">
+            <div class="hero-stage" id="hero-image-container">
+                <picture>
+                    <source type="image/webp"
+                        srcset="./assets/audition-dancer-mobile.webp 768w, ./assets/audition-dancer.webp 1024w"
+                        sizes="(max-width: 860px) 100vw, 62vw" />
+                    <img id="hero-dancer-img" src="./assets/audition-dancer.jpg" width="1024" height="1536"
+                        fetchpriority="high" decoding="async"
+                        alt="Movement artist in a flowing champagne satin gown poised under a warm stage spotlight" />
+                </picture>
             </div>
-            <div class="hero-halo parallax-visual" aria-hidden="true"></div>
-            <div class="hero-shade"></div>
+            <div class="hero-shade" aria-hidden="true"></div>
 
             <header class="site-header">
                 <a class="monogram" href="#home" aria-label="League of Aces home">
-                    <span>LOA</span>
-                    <small>League of Aces</small>
+                    <span class="monogram-mark">LOA</span>
+                    <span class="monogram-divider" aria-hidden="true"></span>
+                    <span class="monogram-text">
+                        <strong>League of Aces</strong>
+                        <small>Batch VIII · 2027</small>
+                    </span>
                 </a>
-                <button id="menu-button" class="menu-button" aria-label="Toggle navigation" aria-expanded="false">
-                    <span></span><span></span>
+
+                <button id="menu-button" class="menu-button" type="button" aria-label="Toggle navigation menu"
+                    aria-expanded="false" aria-controls="site-nav">
+                    <span></span>
+                    <span></span>
                 </button>
-                <nav id="site-nav" aria-label="Main navigation">
-                    <button type="button" data-scroll-apply>
-                        Begin application
+
+                <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+                    <a href="#brief">Audition Brief</a>
+                    <button type="button" class="nav-apply-btn" data-scroll-apply>
+                        <span>Begin Application</span>
+                        <span aria-hidden="true">→</span>
                     </button>
                 </nav>
             </header>
 
-            <div class="hero-copy">
-                <p class="eyebrow light">League of Aces presents · Batch 8 auditions</p>
-                <h1>Own the<br /><em>Eighth.</em></h1>
-                <p class="hero-intro">
-                    A private call for exceptional movement artists ready to earn their place among the Aces.
-                </p>
-                <button type="button" class="hero-cta" data-scroll-apply>
-                    <span>Begin your journey</span>
-                </button>
+            <div class="hero-content">
+                <div class="hero-copy">
+                    <h1 id="hero-heading" class="hero-title">
+                        <span class="line-mask"><span style="--delay: 0.22s">Own the</span></span>
+                        <span class="line-mask"><span style="--delay: 0.34s"><em>Eighth.</em></span></span>
+                    </h1>
+                    <p class="hero-intro">
+                        A private call for exceptional movement artists ready to claim their place among the Aces.
+                    </p>
+                    <div class="hero-actions">
+                        <button type="button" class="gold-button" data-scroll-apply>
+                            <span>Begin your journey</span>
+                            <span class="btn-arrow" aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <div class="hero-footer">
-                <span>Applications close · TBA</span>
-                <a href="#brief">View the brief <span aria-hidden="true">↓</span></a>
+                <span class="hero-footer-item">Applications close <strong>TBA</strong></span>
+                <span class="hero-footer-item hero-footer-center">Venue <strong>Anahaw Amphitheatre</strong></span>
+                <a class="hero-footer-link" href="#brief">
+                    <span>View the brief</span>
+                    <span aria-hidden="true">↓</span>
+                </a>
             </div>
         </section>
+    </div>
 
-        <section class="application-section parallax-section" id="brief" data-parallax>
-            <div class="form-orbit parallax-visual" aria-hidden="true"><i></i></div>
-            <span class="form-ghost parallax-visual" aria-hidden="true">VIII</span>
-
+    <main id="main-content" tabindex="-1">
+        <!-- Audition Brief & Interactive Application Studio -->
+        <section class="application-section" id="brief" aria-labelledby="brief-heading">
             <aside class="application-brief">
                 <div class="sticky-brief">
-                    <p class="eyebrow">Audition Form</p>
-                    <h2>One form.<br /><em>Your move.</em></h2>
-                    <p>
-                        We welcome established and emerging artists with a distinct point of view. Complete the
-                        application in one sitting and leave us with a clear sense of your practice.
+                    <h2 id="brief-heading">One form.<br /><em>Your move.</em></h2>
+                    <p class="brief-lead">
+                        Complete the application in one sitting and leave us with a clear sense of your practice,
+                        sound, and artistic direction.
                     </p>
-                    <div class="brief-details">
-                        <div><span>Audition</span><strong>TBA</strong></div>
-                        <div><span>Location</span><strong>Anahaw Amphitheatre, Iligan City</strong></div>
-                        <div><span>Call time</span><strong>TBA</strong></div>
-                        <div><span>Eligibility</span><strong>Movement artists aged 10+</strong></div>
-                    </div>
+
+                    <dl class="brief-details">
+                        <div>
+                            <dt>Audition Date</dt>
+                            <dd>TBA</dd>
+                        </div>
+                        <div>
+                            <dt>Location</dt>
+                            <dd>Anahaw Amphitheatre, Iligan City</dd>
+                        </div>
+                        <div>
+                            <dt>Call Time</dt>
+                            <dd>TBA</dd>
+                        </div>
+                        <div>
+                            <dt>Eligibility</dt>
+                            <dd>Movement artists aged 10+</dd>
+                        </div>
+                    </dl>
                 </div>
             </aside>
 
             <div class="form-shell" id="apply">
                 <div class="form-header">
-                    <span>BATCH 8</span>
+                    <span class="form-header-title">Application Form</span>
                     <small>Estimated time · 6 minutes</small>
                 </div>
 
-                <form id="audition-form" class="audition-form">
-                    <div class="form-intro">
-                        <span class="form-number">01</span>
-                        <div>
-                            <p class="eyebrow">Your identity</p>
+                <form id="audition-form" class="audition-form" novalidate>
+                    <!-- Inline Accessible Alert Banner -->
+                    <div id="form-alert" class="form-alert hidden" role="alert" aria-live="assertive">
+                        <span id="form-alert-text"></span>
+                        <button type="button" class="form-alert-close" id="form-alert-close"
+                            aria-label="Dismiss message">×</button>
+                    </div>
+
+                    <!-- Step 01: Identity -->
+                    <div class="form-section" id="step-identity">
+                        <div class="form-intro">
+                            <span class="form-number" aria-hidden="true">01</span>
                             <h3>Tell us who is moving.</h3>
                         </div>
-                    </div>
-                    <div class="field-grid">
-                        <label>Full name <span>*</span><input name="name" autocomplete="name" required
-                                placeholder="Your full name" /></label>
-                        <label>Email address <span>*</span>
-                            <input type="email" name="email" id="email-input" autocomplete="email" required
-                                placeholder="you@example.com" />
-                            <small class="field-error" id="email-error" aria-live="polite"></small>
-                        </label>
 
-                        <label>Phone number <span>*</span>
-                            <input type="tel" name="phone" id="phone-input" autocomplete="tel" inputmode="numeric"
-                                maxlength="11" required placeholder="09XX XXX XXXX" />
-                            <small class="field-error" id="phone-error" aria-live="polite"></small>
-                        </label>
-                        <label>Current city <span>*</span><input name="city" autocomplete="address-level2" required
-                                placeholder="City, Barangay" /></label>
+                        <div class="field-grid">
+                            <label class="field">
+                                <span class="field-label">Full name <span class="req-star"
+                                        aria-hidden="true">*</span></span>
+                                <input type="text" name="name" id="name-input" autocomplete="name" required
+                                    placeholder="Your full name" aria-describedby="name-error" />
+                                <small class="field-error" id="name-error" aria-live="polite"></small>
+                            </label>
+
+                            <label class="field">
+                                <span class="field-label">Email address <span class="req-star"
+                                        aria-hidden="true">*</span></span>
+                                <input type="email" name="email" id="email-input" autocomplete="email" required
+                                    placeholder="you@example.com" aria-describedby="email-error" />
+                                <small class="field-error" id="email-error" aria-live="polite"></small>
+                            </label>
+
+                            <label class="field">
+                                <span class="field-label">Phone number <span class="req-star"
+                                        aria-hidden="true">*</span></span>
+                                <input type="tel" name="phone" id="phone-input" autocomplete="tel" inputmode="numeric"
+                                    maxlength="11" required placeholder="09XX XXX XXXX"
+                                    aria-describedby="phone-error" />
+                                <small class="field-error" id="phone-error" aria-live="polite"></small>
+                            </label>
+
+                            <label class="field">
+                                <span class="field-label">Current city <span class="req-star"
+                                        aria-hidden="true">*</span></span>
+                                <input type="text" name="city" id="city-input" autocomplete="address-level2" required
+                                    placeholder="City, Barangay" aria-describedby="city-error" />
+                                <small class="field-error" id="city-error" aria-live="polite"></small>
+                            </label>
+                        </div>
                     </div>
 
-                    <div class="form-divider"></div>
-                    <div class="form-intro">
-                        <span class="form-number">02</span>
-                        <div>
-                            <p class="eyebrow">Your practice</p>
+                    <div class="form-divider" aria-hidden="true"></div>
+
+                    <!-- Step 02: Practice -->
+                    <div class="form-section" id="step-practice">
+                        <div class="form-intro">
+                            <span class="form-number" aria-hidden="true">02</span>
                             <h3>Choose your primary path.</h3>
                         </div>
-                    </div>
-                    <div class="style-picker" id="style-picker">
-                        <label for="style-search">Primary dance style <span>*</span></label>
-                        <div class="style-input-wrap">
-                            <input type="text" id="style-search" maxlength="40"
-                                placeholder="Select or type your style..." autocomplete="off" required />
-                            <input type="hidden" name="discipline" id="style-value" required />
-                            <span class="picker-chevron" aria-hidden="true">▾</span>
+
+                        <div class="style-picker" id="style-picker">
+                            <label class="field-label" for="style-search">
+                                Primary dance style <span class="req-star" aria-hidden="true">*</span>
+                            </label>
+                            <div class="style-input-wrap">
+                                <input type="text" id="style-search" maxlength="40" role="combobox"
+                                    aria-autocomplete="list" aria-expanded="false" aria-controls="style-dropdown"
+                                    aria-describedby="style-error" placeholder="Select or type your style..."
+                                    autocomplete="off" required />
+                                <input type="hidden" name="discipline" id="style-value" required />
+                                <span class="picker-chevron" aria-hidden="true">▾</span>
+                            </div>
+                            <div class="style-dropdown hidden" id="style-dropdown" role="listbox"
+                                aria-label="Dance styles"></div>
+                            <small class="field-error" id="style-error" aria-live="polite"></small>
                         </div>
-                        <div class="style-dropdown hidden" id="style-dropdown" role="listbox"></div>
-                    </div>
-                    <div class="custom-select-field full-field" id="experience-picker">
-                        <label id="experience-label">Years of experience <span>*</span></label>
-                        <input type="hidden" name="experience" id="experience-value" required />
-                        <button type="button" class="custom-select-trigger" id="experience-trigger"
-                            aria-haspopup="listbox" aria-expanded="false"
-                            aria-labelledby="experience-label experience-trigger">
-                            <span class="trigger-text is-placeholder" id="experience-text">Select a range</span>
-                            <span class="trigger-chevron" aria-hidden="true">▾</span>
-                        </button>
-                        <div class="custom-select-menu hidden" id="experience-menu" role="listbox">
-                            <button type="button" class="custom-select-option" role="option" data-value="Under 2 years">
-                                <span>Under 2 years</span><small>01</small>
+
+                        <div class="custom-select-field full-field" id="experience-picker">
+                            <span class="field-label" id="experience-label">
+                                Years of experience <span class="req-star" aria-hidden="true">*</span>
+                            </span>
+                            <input type="hidden" name="experience" id="experience-value" required />
+                            <button type="button" class="custom-select-trigger" id="experience-trigger"
+                                aria-haspopup="listbox" aria-expanded="false" aria-controls="experience-menu"
+                                aria-labelledby="experience-label experience-text" aria-describedby="experience-error">
+                                <span class="trigger-text is-placeholder" id="experience-text">Select a range</span>
+                                <span class="trigger-chevron" aria-hidden="true">▾</span>
                             </button>
-                            <button type="button" class="custom-select-option" role="option" data-value="2–5 years">
-                                <span>2–5 years</span><small>02</small>
-                            </button>
-                            <button type="button" class="custom-select-option" role="option" data-value="6–10 years">
-                                <span>6–10 years</span><small>03</small>
-                            </button>
-                            <button type="button" class="custom-select-option" role="option" data-value="10+ years">
-                                <span>10+ years</span><small>04</small>
-                            </button>
+                            <div class="custom-select-menu hidden" id="experience-menu" role="listbox"
+                                aria-labelledby="experience-label" tabindex="-1">
+                                <button type="button" class="custom-select-option" role="option" aria-selected="false"
+                                    data-value="Under 2 years">
+                                    <span>Under 2 years</span><small>01</small>
+                                </button>
+                                <button type="button" class="custom-select-option" role="option" aria-selected="false"
+                                    data-value="2–5 years">
+                                    <span>2–5 years</span><small>02</small>
+                                </button>
+                                <button type="button" class="custom-select-option" role="option" aria-selected="false"
+                                    data-value="6–10 years">
+                                    <span>6–10 years</span><small>03</small>
+                                </button>
+                                <button type="button" class="custom-select-option" role="option" aria-selected="false"
+                                    data-value="10+ years">
+                                    <span>10+ years</span><small>04</small>
+                                </button>
+                            </div>
+                            <small class="field-error" id="experience-error" aria-live="polite"></small>
                         </div>
                     </div>
 
-                    <div class="form-divider"></div>
-                    <div class="form-intro">
-                        <span class="form-number">03</span>
-                        <div>
-                            <p class="eyebrow">Your submission</p>
+                    <div class="form-divider" aria-hidden="true"></div>
+
+                    <!-- Step 03: Submission -->
+                    <div class="form-section" id="step-submission">
+                        <div class="form-intro">
+                            <span class="form-number" aria-hidden="true">03</span>
                             <h3>Leave us with a feeling.</h3>
                         </div>
-                    </div>
-                    <label class="full-field">
-                        Performance reel or social media URL <span>*</span>
-                        <input type="url" name="reel" required placeholder="https://" />
-                    </label>
-                    <div class="music-field full-field">
-                        <label>Audition Music Track (Audio or MP4/MOV Cut) <span>*</span></label>
-                        <div class="music-input-group">
-                            <label class="music-upload-btn" for="music-file-input">
-                                <input type="file" id="music-file-input"
-                                    accept="audio/*,video/mp4,video/quicktime,.mp3,.wav,.m4a,.mp4,.mov"
-                                    class="sr-only" />
-                                <span id="music-file-label">Upload Track File (Max 35 MB)</span>
-                                <small>MP3 / M4A / WAV / MP4</small>
-                            </label>
+
+                        <label class="field full-field">
+                            <span class="field-label">
+                                Performance reel or social media URL <span class="req-star" aria-hidden="true">*</span>
+                            </span>
+                            <input type="url" name="reel" id="reel-input" required placeholder="https://"
+                                aria-describedby="reel-error" />
+                            <small class="field-error" id="reel-error" aria-live="polite"></small>
+                        </label>
+
+                        <div class="full-field">
+                            <span class="field-label" id="music-field-label">
+                                Audition Music Track (Audio or MP4/MOV Cut) <span class="req-star"
+                                    aria-hidden="true">*</span>
+                            </span>
+                            <div class="music-upload-wrap">
+                                <label class="music-upload-btn" id="music-dropzone" for="music-file-input">
+                                    <input type="file" id="music-file-input"
+                                        accept="audio/*,video/mp4,video/quicktime,.mp3,.wav,.m4a,.mp4,.mov"
+                                        class="sr-only" aria-labelledby="music-field-label"
+                                        aria-describedby="music-helper-note music-error" />
+                                    <span class="music-upload-copy">
+                                        <strong id="music-file-label">Drop track here or click to browse</strong>
+                                        <span id="music-file-meta">Maximum file size: 35 MB</span>
+                                    </span>
+                                    <span class="music-upload-badge" id="music-file-badge">MP3 · WAV · MP4</span>
+                                </label>
+
+                                <div class="music-remove-row hidden" id="music-remove-row">
+                                    <small class="helper-note" style="margin-top:0;">Ready for sound booth
+                                        upload.</small>
+                                    <button type="button" class="music-clear-btn" id="music-clear-btn">Remove
+                                        file</button>
+                                </div>
+                            </div>
+                            <small class="field-error" id="music-error" aria-live="polite"></small>
+                            <small class="helper-note" id="music-helper-note">
+                                Upload your cut track (audio or CapCut MP4/MOV export) for live sound booth playback.
+                            </small>
                         </div>
-                        <small id="music-helper-note">Upload your cut track (audio or CapCut MP4/MOV export) for sound
-                            booth playback. (Max 35 MB)</small>
+
+                        <label class="field full-field">
+                            <span class="field-label">
+                                What motivates you to join League of Aces? <span class="req-star"
+                                    aria-hidden="true">*</span>
+                            </span>
+                            <textarea name="statement" id="statement-input" required maxlength="600"
+                                placeholder="Tell us in a few considered lines..."
+                                aria-describedby="statement-counter statement-error"></textarea>
+                            <div class="field-meta-row">
+                                <small class="field-error" id="statement-error" aria-live="polite"
+                                    style="margin-top:0;"></small>
+                                <span class="char-count" id="statement-counter" aria-live="polite">0 / 600</span>
+                            </div>
+                        </label>
                     </div>
-                    <label class="full-field">
-                        What motivates you to join League of Aces? <span>*</span>
-                        <textarea name="statement" required maxlength="600"
-                            placeholder="Tell us in a few considered lines..."></textarea>
-                        <small>Maximum 600 characters</small>
-                    </label>
-                    <div class="form-divider"></div>
-                    <div class="form-intro">
-                        <span class="form-number">04</span>
-                        <div>
-                            <p class="eyebrow">Registration fee</p>
+
+                    <div class="form-divider" aria-hidden="true"></div>
+
+                    <!-- Step 04: Registration Fee -->
+                    <div class="form-section" id="step-payment">
+                        <div class="form-intro">
+                            <span class="form-number" aria-hidden="true">04</span>
                             <h3>Secure your slot.</h3>
                         </div>
-                    </div>
 
-                    <div class="fee-card full-field">
-                        <span class="fee-label">Registration fee</span>
-                        <strong id="fee-amount">₱ TBA</strong>
-                    </div>
-
-                    <fieldset class="pay-options full-field">
-                        <legend>Payment method <span>*</span></legend>
-                        <label class="pay-option">
-                            <input type="radio" name="payment_method" value="Cash (onsite)" required />
-                            <span class="pay-text">
-                                <span class="pay-title">Pay onsite</span>
-                                <span class="pay-sub">Cash on audition day</span>
-                            </span>
-                        </label>
-                        <label class="pay-option">
-                            <input type="radio" name="payment_method" value="GCash" required />
-                            <span class="pay-text">
-                                <span class="pay-title">GCash</span>
-                                <span class="pay-sub">Scan the QR, then enter your reference number</span>
-                            </span>
-                        </label>
-                    </fieldset>
-
-                    <div class="gcash-panel full-field hidden" id="gcash-panel">
-                        <div class="qr-box">
-                            <img id="gcash-qr" alt="GCash QR code" hidden />
-                            <span class="qr-placeholder" id="qr-placeholder">QR code<br />unavailable</span>
+                        <div class="fee-card full-field">
+                            <span class="fee-label">Registration fee</span>
+                            <strong id="fee-amount">₱ TBA</strong>
                         </div>
-                        <div class="gcash-details">
-                            <p>Account name <strong id="gcash-name">TBA</strong></p>
-                            <p>GCash number <strong id="gcash-number">TBA</strong></p>
-                            <label>GCash reference number <span>*</span>
-                                <input name="gcash_ref" id="gcash-ref" inputmode="numeric" maxlength="13"
-                                    placeholder="13-digit reference no." />
-                                <small class="field-error" id="gcash-error" aria-live="polite"></small>
+
+                        <fieldset class="pay-options full-field" aria-describedby="payment-error">
+                            <legend>Payment method <span class="req-star" aria-hidden="true">*</span></legend>
+                            <label class="pay-option">
+                                <input type="radio" name="payment_method" value="Cash (onsite)" required />
+                                <span class="pay-text">
+                                    <span class="pay-title">Pay onsite</span>
+                                    <span class="pay-sub">Settle in cash on audition day</span>
+                                </span>
                             </label>
+                            <label class="pay-option">
+                                <input type="radio" name="payment_method" value="GCash" required />
+                                <span class="pay-text">
+                                    <span class="pay-title">GCash</span>
+                                    <span class="pay-sub">Scan the QR, then enter your 13-digit reference</span>
+                                </span>
+                            </label>
+                        </fieldset>
+                        <small class="field-error" id="payment-error" aria-live="polite"></small>
+
+                        <div class="gcash-panel full-field hidden" id="gcash-panel">
+                            <div class="qr-box">
+                                <img id="gcash-qr" alt="League of Aces GCash QR code" hidden />
+                                <span class="qr-placeholder" id="qr-placeholder">QR code<br />TBA</span>
+                            </div>
+                            <div class="gcash-details">
+                                <p class="gcash-row">
+                                    <span>Account name</span>
+                                    <strong id="gcash-name">TBA</strong>
+                                </p>
+                                <p class="gcash-row">
+                                    <span>GCash number</span>
+                                    <span>
+                                        <strong id="gcash-number">TBA</strong>
+                                        <button type="button" class="copy-mini-btn hidden" id="copy-gcash-btn"
+                                            aria-label="Copy GCash number">Copy</button>
+                                    </span>
+                                </p>
+                                <label class="field">
+                                    <span class="field-label">
+                                        GCash reference number <span class="req-star" aria-hidden="true">*</span>
+                                    </span>
+                                    <input type="text" name="gcash_ref" id="gcash-ref" inputmode="numeric"
+                                        maxlength="13" placeholder="13-digit reference no."
+                                        aria-describedby="gcash-error" />
+                                    <small class="field-error" id="gcash-error" aria-live="polite"></small>
+                                </label>
+                            </div>
                         </div>
+
+                        <label class="consent">
+                            <input type="checkbox" name="consent" id="consent-input" required
+                                aria-describedby="consent-error" />
+                            <span>I confirm that the information, audition track, and linked work submitted are my
+                                own.</span>
+                        </label>
+                        <small class="field-error" id="consent-error" aria-live="polite"
+                            style="margin-top:-18px;margin-bottom:22px;"></small>
+
+                        <button class="gold-button submit-application" type="submit" id="submit-btn">
+                            <span id="submit-btn-text">Submit My Audition Form</span>
+                        </button>
                     </div>
-                    <label class="consent">
-                        <input type="checkbox" name="consent" required />
-                        <span>I confirm that the information and linked work submitted are my own.</span>
-                    </label>
-                    <button class="gold-button submit-application" type="submit">
-                        Send my audition
-                    </button>
                 </form>
 
-                <div id="form-success" class="form-success hidden" role="status">
-                    <span class="success-seal">VIII</span>
-                    <p class="eyebrow">Application noted</p>
-                    <h3>Your first move<br />is <em>complete.</em></h3>
-                    <p>Thank you. Your audition has been received by League of Aces. Please keep an eye on your email
-                        and phone for the next steps, including the audition schedule and payment details.</p>
+                <!-- Ceremonial Confirmation Information -->
+                <div id="form-success" class="form-success hidden" role="status" aria-live="polite" tabindex="-1">
+                    <h3 id="success-heading">Your first move<br />is <em>complete.</em></h3>
+                    <p class="form-success-copy">
+                        Thank you. Your audition information has been received by League of Aces. Please keep an eye on
+                        your email and phone for audition schedules and panel updates.
+                    </p>
+                    <div class="receipt-card" id="receipt-card">
+                        <div><span>Applicant</span><strong id="receipt-name">—</strong></div>
+                        <div><span>Primary Style</span><strong id="receipt-style">—</strong></div>
+                        <div><span>Payment</span><strong id="receipt-payment">—</strong></div>
+                        <div><span>Audition Track</span><strong id="receipt-track">—</strong></div>
+                    </div>
                     <button type="button" id="reset-form-btn" class="text-button">
-                        Review another entry <span aria-hidden="true" class="arrow">→</span>
+                        <span>Submit another entry</span>
+                        <span aria-hidden="true">→</span>
                     </button>
                 </div>
             </div>
         </section>
-
-        <footer class="minimal-footer">
-            <a class="monogram dark" href="#home"><span>LOA</span><small>League of Aces</small></a>
-            <p>Batch 8 auditions · 2027</p>
-            <div class="footer-links">
-                <div class="footer-socials" aria-label="Official social media">
-                    <a href="https://www.instagram.com/leagueofacesph/" target="_blank" rel="noopener noreferrer"
-                        aria-label="League of Aces PH on Instagram">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="url(#satin-gold-grad)" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <defs>
-                                <linearGradient id="satin-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#e5cd94" />
-                                    <stop offset="50%" stop-color="#c5a059" />
-                                    <stop offset="100%" stop-color="#96702c" />
-                                </linearGradient>
-                            </defs>
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                        </svg>
-                        <span>Instagram</span>
-                    </a>
-
-                    <a href="https://www.facebook.com/leagueofacesph" target="_blank" rel="noopener noreferrer"
-                        aria-label="League of Aces PH on Facebook">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="url(#satin-gold-grad)" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                        </svg>
-                        <span>Facebook</span>
-                    </a>
-                </div>
-                <span>© 2027 League of Aces PH</span>
-            </div>
-        </footer>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="./script.js"></script>
+    <footer class="minimal-footer">
+        <div class="footer-top">
+            <a class="monogram" href="#home" aria-label="Back to top — League of Aces">
+                <span class="monogram-mark">LOA</span>
+                <span class="monogram-divider" aria-hidden="true"></span>
+                <span class="monogram-text">
+                    <strong>League of Aces</strong>
+                    <small>Batch VIII · 2027</small>
+                </span>
+            </a>
+
+            <p class="footer-tagline">Movement begins with <em>intention.</em></p>
+
+            <div class="footer-socials" aria-label="Official social media">
+                <a href="https://www.instagram.com/leagueofacesph/" target="_blank" rel="noopener noreferrer"
+                    aria-label="League of Aces PH on Instagram (opens in a new tab)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="url(#satin-gold-grad)" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="satin-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f2e4bd" />
+                                <stop offset="50%" stop-color="#cca960" />
+                                <stop offset="100%" stop-color="#8a692d" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                    </svg>
+                    <span>Instagram</span>
+                </a>
+
+                <a href="https://www.facebook.com/leagueofacesph" target="_blank" rel="noopener noreferrer"
+                    aria-label="League of Aces PH on Facebook (opens in a new tab)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="url(#satin-gold-grad)" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                    </svg>
+                    <span>Facebook</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2027 League of Aces PH · Iligan City</span>
+            <a class="back-to-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+    </footer>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="./script.js" defer></script>
 </body>
 
 </html>

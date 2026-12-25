@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LOA Batch 8 — Audition Panel</title>
+    <meta name="theme-color" content="#080806" />
+    <title>LOA Panel</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,409 +15,206 @@
 </head>
 
 <body class="admin-page">
-    <div class="admin-bg" aria-hidden="true">
-        <span class="orb orb-a"><i></i></span>
-        <span class="orb orb-b"></span>
-        <span class="orb orb-c"></span>
-        <span class="dot dot-a"></span>
-        <span class="dot dot-b"></span>
-        <span class="admin-ghost">VIII</span>
-    </div>
+    <a href="#main-panel" class="skip-link">Skip to panel content</a>
+
     <header class="admin-header">
-        <a class="monogram" href="./index.html"><span>LOA</span><small>Batch 8 · Panel Roster</small></a>
+        <a class="monogram" href="./index.html" aria-label="Return to public audition site">
+            <span class="monogram-mark">LOA</span>
+            <span class="monogram-divider" aria-hidden="true"></span>
+            <span class="monogram-text">
+                <strong>League of Aces</strong>
+                <small>Batch VIII · Panel Roster</small>
+            </span>
+        </a>
+
         <div class="header-actions hidden" id="admin-actions">
+            <span class="live-badge" id="live-badge" aria-live="polite">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="live-badge-text">Connecting</span>
+            </span>
             <button type="button" class="btn-outline" id="export-csv-btn">Export CSV</button>
             <button type="button" class="btn-outline" id="logout-btn">Sign Out</button>
         </div>
     </header>
 
-    <!-- Login View -->
-    <section class="login-wrap" id="login-view">
-        <form class="login-card" id="login-form">
-            <p class="eyebrow">Restricted Access</p>
-            <h1>Panel Deliberation.</h1>
-            <p class="login-error hidden" id="login-error"></p>
-            <label>Admin Email<input type="email" id="admin-email" required placeholder="you@domain.com" /></label>
-            <label>Password<input type="password" id="admin-password" required placeholder="••••••••" /></label>
-            <button type="submit" class="btn-gold" style="width:100%;margin-top:8px;">Enter Roster →</button>
-        </form>
-    </section>
+    <div id="main-panel" tabindex="-1">
+        <!-- Login View -->
+        <section class="login-wrap" id="login-view" aria-labelledby="login-heading">
+            <form class="login-card" id="login-form">
+                <h1 id="login-heading">Panel Deliberation.</h1>
+                <p class="login-subtitle">Sign in with your authorized League of Aces panel credentials.</p>
+                <p class="login-error hidden" id="login-error" role="alert" aria-live="assertive"></p>
 
-    <!-- Dashboard View -->
-    <main class="dashboard hidden" id="dashboard-view">
-        <div class="stats-bar">
-            <div class="stat-card"><span>Total Auditionees</span><strong id="stat-total">0</strong></div>
-            <div class="stat-card"><span>Pending Review</span><strong id="stat-pending">0</strong></div>
-            <div class="stat-card"><span>Accepted</span><strong id="stat-accepted">0</strong></div>
-        </div>
+                <label for="admin-email">
+                    Admin Email
+                    <input type="email" id="admin-email" autocomplete="username" required
+                        placeholder="panel@leagueofaces.ph" />
+                </label>
 
-        <div class="toolbar">
-            <div style="display:flex;gap:12px;flex-wrap:wrap;">
-                <input type="search" id="search-input" placeholder="Search name, city, or email..." />
-                <div class="admin-dropdown" id="status-filter-picker">
-                    <input type="hidden" id="filter-status" value="" />
-                    <button type="button" class="admin-dropdown-trigger" id="status-filter-trigger"
-                        aria-haspopup="listbox" aria-expanded="false">
-                        <span id="status-filter-label">All Status</span>
-                        <span class="dropdown-chevron" aria-hidden="true">▾</span>
-                    </button>
-                    <div class="admin-dropdown-menu hidden" id="status-filter-menu" role="listbox">
-                        <button type="button" class="admin-dropdown-option is-selected" role="option" data-value="">
-                            <span>All Status</span><small>ALL</small>
-                        </button>
-                        <button type="button" class="admin-dropdown-option" role="option" data-value="Pending">
-                            <span>Pending</span><small>01</small>
-                        </button>
-                        <button type="button" class="admin-dropdown-option" role="option" data-value="Accepted">
-                            <span>Accepted</span><small>02</small>
-                        </button>
-                    </div>
+                <label for="admin-password">
+                    Password
+                    <span class="password-wrap">
+                        <input type="password" id="admin-password" autocomplete="current-password" required
+                            placeholder="••••••••" />
+                        <button type="button" class="toggle-password-btn" id="toggle-password-btn"
+                            aria-label="Show password" aria-pressed="false">Show</button>
+                    </span>
+                </label>
+
+                <button type="submit" class="gold-button" id="login-submit-btn" style="width:100%;margin-top:10px;">
+                    <span id="login-submit-text">Enter Roster</span>
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Dashboard View -->
+        <main class="dashboard hidden" id="dashboard-view" aria-labelledby="dashboard-heading">
+            <h1 id="dashboard-heading" class="sr-only">Batch 8 Audition Panel Roster</h1>
+            <div class="stats-bar" aria-label="Audition summary statistics">
+                <div class="stat-card">
+                    <span>Total Auditionees</span>
+                    <strong id="stat-total">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Pending Review</span>
+                    <strong id="stat-pending">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Accepted</span>
+                    <strong id="stat-accepted">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Registration Paid</span>
+                    <strong id="stat-paid">0</strong>
                 </div>
             </div>
-        </div>
 
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Applicant</th>
-                        <th>Contact & City</th>
-                        <th>Primary Style</th>
-                        <th>Experience</th>
-                        <th>Reel / SocMed</th>
-                        <th>Audition Music</th>
-                        <th>Statement</th>
-                        <th>Submitted</th>
-                        <th>Payment</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="roster-body"></tbody>
-            </table>
-        </div>
-    </main>
+            <div class="toolbar">
+                <div class="toolbar-filters">
+                    <div class="search-box">
+                        <label for="search-input" class="sr-only">Search applicants</label>
+                        <input type="search" id="search-input"
+                            placeholder="Search name, city, email, style, or GCash ref..." />
+                        <button type="button" class="search-clear-btn hidden" id="search-clear-btn"
+                            aria-label="Clear search">×</button>
+                    </div>
 
-    <!-- Statement Modal -->
-    <div class="modal-bg hidden" id="statement-modal">
+                    <!-- Status Filter -->
+                    <div class="admin-dropdown" id="status-filter-picker">
+                        <input type="hidden" id="filter-status" value="" />
+                        <button type="button" class="admin-dropdown-trigger" id="status-filter-trigger"
+                            aria-haspopup="listbox" aria-expanded="false" aria-controls="status-filter-menu"
+                            aria-label="Filter by audition status">
+                            <span id="status-filter-label">All Status</span>
+                            <span class="dropdown-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="admin-dropdown-menu hidden" id="status-filter-menu" role="listbox"
+                            aria-label="Audition status filter">
+                            <button type="button" class="admin-dropdown-option is-selected" role="option"
+                                aria-selected="true" data-value="">
+                                <span>All Status</span><small>ALL</small>
+                            </button>
+                            <button type="button" class="admin-dropdown-option" role="option" aria-selected="false"
+                                data-value="Pending">
+                                <span>Pending</span><small>01</small>
+                            </button>
+                            <button type="button" class="admin-dropdown-option" role="option" aria-selected="false"
+                                data-value="Accepted">
+                                <span>Accepted</span><small>02</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Filter -->
+                    <div class="admin-dropdown" id="payment-filter-picker">
+                        <input type="hidden" id="filter-payment" value="" />
+                        <button type="button" class="admin-dropdown-trigger" id="payment-filter-trigger"
+                            aria-haspopup="listbox" aria-expanded="false" aria-controls="payment-filter-menu"
+                            aria-label="Filter by payment status">
+                            <span id="payment-filter-label">All Payments</span>
+                            <span class="dropdown-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="admin-dropdown-menu hidden" id="payment-filter-menu" role="listbox"
+                            aria-label="Payment status filter">
+                            <button type="button" class="admin-dropdown-option is-selected" role="option"
+                                aria-selected="true" data-value="">
+                                <span>All Payments</span><small>ALL</small>
+                            </button>
+                            <button type="button" class="admin-dropdown-option" role="option" aria-selected="false"
+                                data-value="Paid">
+                                <span>Paid</span><small>01</small>
+                            </button>
+                            <button type="button" class="admin-dropdown-option" role="option" aria-selected="false"
+                                data-value="Not Paid">
+                                <span>Not Paid</span><small>02</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <span class="roster-count" id="roster-count" aria-live="polite">0 applicants</span>
+            </div>
+
+            <div class="table-wrap" role="region" aria-label="Audition applicants table" tabindex="0">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Applicant</th>
+                            <th scope="col">Contact &amp; City</th>
+                            <th scope="col">Primary Style</th>
+                            <th scope="col">Experience</th>
+                            <th scope="col">Reel / SocMed</th>
+                            <th scope="col">Audition Music</th>
+                            <th scope="col">Statement</th>
+                            <th scope="col">Submitted</th>
+                            <th scope="col">Payment</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="roster-body">
+                        <tr>
+                            <td colspan="11" class="table-empty-cell">Loading audition roster...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Accessible Statement Modal -->
+    <div class="modal-bg hidden" id="statement-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
         <div class="modal-box">
-            <p class="eyebrow" id="modal-style"></p>
+            <p class="eyebrow light" id="modal-style">Motivation Statement</p>
             <h3 id="modal-name"></h3>
-            <p id="modal-text"></p>
-            <button type="button" class="btn-outline" id="close-modal-btn">Close</button>
+            <p class="modal-statement-body" id="modal-text"></p>
+            <div class="modal-actions">
+                <span></span>
+                <button type="button" class="btn-outline" id="close-modal-btn">Close</button>
+            </div>
         </div>
     </div>
 
-    <!-- Music / Video Player Modal -->
-    <div class="modal-bg hidden" id="media-modal">
+    <!-- Accessible Music / Video Player Modal -->
+    <div class="modal-bg hidden" id="media-modal" role="dialog" aria-modal="true" aria-labelledby="media-modal-name">
         <div class="media-modal-box">
-            <p class="eyebrow" id="media-modal-style"></p>
+            <p class="eyebrow light" id="media-modal-style">Audition Track</p>
             <h3 id="media-modal-name"></h3>
             <div class="media-player-stage" id="media-player-stage"></div>
-            <div style="display:flex;justify-content:flex-end;">
+            <div class="modal-actions">
+                <a class="btn-outline" id="media-download-link" href="#" target="_blank" rel="noopener noreferrer">
+                    Open Track ↗
+                </a>
                 <button type="button" class="btn-outline" id="close-media-btn">Close Player</button>
             </div>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SUPABASE_URL = 'https://hzurcojzczmiiaxoorob.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_XKpbR-cQloSw353YfIdHcg__hxHsa3t';
-        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-        const loginView = document.getElementById('login-view');
-        const dashboardView = document.getElementById('dashboard-view');
-        const adminActions = document.getElementById('admin-actions');
-        const loginForm = document.getElementById('login-form');
-        const loginError = document.getElementById('login-error');
-        const rosterBody = document.getElementById('roster-body');
-        const searchInput = document.getElementById('search-input');
-        const filterStatus = document.getElementById('filter-status');
-
-        let allRows = [];
-        let latestInsertedId = null;
-        let pollTimer = null;
-
-        async function checkSession() {
-            const { data: { session } } = await sb.auth.getSession();
-            if (session) showDashboard();
-        }
-
-        loginForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            loginError.classList.add('hidden');
-            const email = document.getElementById('admin-email').value;
-            const password = document.getElementById('admin-password').value;
-            const { error } = await sb.auth.signInWithPassword({ email, password });
-            if (error) {
-                loginError.textContent = error.message;
-                loginError.classList.remove('hidden');
-                return;
-            }
-            showDashboard();
-        });
-
-        document.getElementById('logout-btn').addEventListener('click', async () => {
-            await sb.auth.signOut();
-            location.reload();
-        });
-
-        async function showDashboard() {
-            loginView.classList.add('hidden');
-            dashboardView.classList.remove('hidden');
-            adminActions.classList.remove('hidden');
-            await fetchAuditions();
-            subscribeRealtime();
-        }
-
-        async function fetchAuditions() {
-            const { data, error } = await sb
-                .from('auditions')
-                .select('*')
-                .order('created_at', { ascending: false });
-            if (!error && data) {
-                allRows = data;
-                renderTable();
-            }
-        }
-
-        function subscribeRealtime() {
-            sb.channel('auditions-live')
-                .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'auditions' }, (payload) => {
-                    if (payload.new && !allRows.some(r => r.id === payload.new.id)) {
-                        allRows.unshift(payload.new);
-                        latestInsertedId = payload.new.id;
-                        renderTable();
-                    }
-                })
-                .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'auditions' }, (payload) => {
-                    if (payload.new) {
-                        const idx = allRows.findIndex(r => r.id === payload.new.id);
-                        if (idx !== -1) {
-                            allRows[idx] = payload.new;
-                            renderTable();
-                        }
-                    }
-                })
-                .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'auditions' }, (payload) => {
-                    if (payload.old) {
-                        allRows = allRows.filter(r => r.id !== payload.old.id);
-                        renderTable();
-                    }
-                })
-                .on('broadcast', { event: 'new-submission' }, () => {
-                    fetchAuditions();
-                })
-                .subscribe();
-
-            if (!pollTimer) {
-                pollTimer = setInterval(fetchAuditions, 10000);
-            }
-        }
-
-        function renderTable() {
-            const q = searchInput.value.trim().toLowerCase();
-            const st = filterStatus.value;
-
-            document.getElementById('stat-total').textContent = allRows.length;
-            document.getElementById('stat-pending').textContent = allRows.filter(r => r.status === 'Pending').length;
-            document.getElementById('stat-accepted').textContent = allRows.filter(r => r.status === 'Accepted').length;
-
-            const filtered = allRows.filter(row => {
-                const matchesQuery = !q || [row.full_name, row.email, row.city, row.discipline, row.payment_method, row.gcash_ref].some(v => v?.toLowerCase().includes(q));
-                const matchesStatus = !st || row.status === st;
-                return matchesQuery && matchesStatus;
-            });
-
-            rosterBody.innerHTML = filtered.map(row => {
-                const dateStr = new Date(row.created_at).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-                const isNew = row.id === latestInsertedId ? 'row-flash' : '';
-                const musicCellHtml = !row.music_url
-                    ? `<span style="color:#6e685f;">—</span>`
-                    : `<button type="button" class="btn-play-track" data-play-id="${row.id}">
-                         <span>▶</span><span>Play Track</span>
-                       </button>`;
-                const isPaid = row.payment_status === 'Paid';
-                const paymentCellHtml = `
-                    ${row.payment_method
-                        ? `<span class="pill-style">${escapeHtml(row.payment_method)}</span>${row.gcash_ref ? `<div class="applicant-sub">Ref ${escapeHtml(row.gcash_ref)}</div>` : ''
-                        }`
-                        : `<span style="color:#6e685f;">—</span>`}
-                    <select class="status-select pay-select ${isPaid ? 'is-paid' : ''}" data-pay-id="${row.id}">
-                        ${['Not Paid', 'Paid'].map(p => `<option value="${p}" ${(row.payment_status || 'Not Paid') === p ? 'selected' : ''}>${p}</option>`).join('')}
-                    </select>`;
-
-                return `
-                    <tr class="${isNew}">
-                        <td style="color:#9c8a68;">#${String(row.id).padStart(3, '0')}</td>
-                        <td><span class="applicant-name">${escapeHtml(row.full_name)}</span></td>
-                        <td><div>${escapeHtml(row.phone)}</div><div class="applicant-sub">${escapeHtml(row.email)} · ${escapeHtml(row.city)}</div></td>
-                        <td><span class="pill-style">${escapeHtml(row.discipline)}</span></td>
-                        <td>${escapeHtml(row.experience)}</td>
-                        <td><a class="reel-link" href="${escapeHtml(row.reel_url)}" target="_blank" rel="noopener noreferrer">Open URL ↗</a></td>
-                        <td>${musicCellHtml}</td>
-                        <td class="statement-cell" data-id="${row.id}" title="Click to read full statement">${escapeHtml(row.statement)}</td>
-                        <td style="font-size:11px;color:#9c9588;white-space:nowrap;">${dateStr}</td>
-                        <td>${paymentCellHtml}</td>
-                        <td>
-                            <select class="status-select" data-status-id="${row.id}">
-                                ${['Pending', 'Accepted'].map(s => `<option value="${s}" ${row.status === s ? 'selected' : ''}>${s}</option>`).join('')}
-                            </select>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-
-            if (latestInsertedId) {
-                setTimeout(() => { latestInsertedId = null; }, 2500);
-            }
-        }
-
-        rosterBody.addEventListener('change', async (e) => {
-            const paySelect = e.target.closest('[data-pay-id]');
-            if (paySelect) {
-                const { error } = await sb
-                    .from('auditions')
-                    .update({ payment_status: paySelect.value })
-                    .eq('id', Number(paySelect.dataset.payId));
-                if (error) {
-                    alert('Could not update payment: ' + error.message);
-                    fetchAuditions();
-                }
-                return;
-            }
-            const select = e.target.closest('[data-status-id]');
-            if (!select) return;
-            const id = Number(select.dataset.statusId);
-            await sb.from('auditions').update({ status: select.value }).eq('id', id);
-        });
-
-        // Statement Modal & Pop-out Media Player Modal
-        const statementModal = document.getElementById('statement-modal');
-        const mediaModal = document.getElementById('media-modal');
-        const mediaStage = document.getElementById('media-player-stage');
-
-        function closeMediaModal() {
-            mediaStage.innerHTML = '';
-            mediaModal.classList.add('hidden');
-        }
-
-        rosterBody.addEventListener('click', (e) => {
-            const cell = e.target.closest('.statement-cell');
-            if (cell) {
-                const row = allRows.find(r => r.id === Number(cell.dataset.id));
-                if (!row) return;
-                document.getElementById('modal-style').textContent = `Statement`;
-                document.getElementById('modal-name').textContent = row.full_name;
-                document.getElementById('modal-text').textContent = row.statement;
-                statementModal.classList.remove('hidden');
-                return;
-            }
-
-            const playBtn = e.target.closest('[data-play-id]');
-            if (playBtn) {
-                const row = allRows.find(r => r.id === Number(playBtn.dataset.playId));
-                if (!row || !row.music_url) return;
-
-                document.getElementById('media-modal-style').textContent = `Audition Track`;
-                document.getElementById('media-modal-name').textContent = row.full_name;
-
-                const isVideo = /\.(mp4|mov|webm)(\?|$)/i.test(row.music_url);
-                mediaStage.innerHTML = isVideo
-                    ? `<video controls autoplay playsinline src="${escapeHtml(row.music_url)}"></video>`
-                    : `<audio controls autoplay src="${escapeHtml(row.music_url)}"></audio>`;
-
-                mediaModal.classList.remove('hidden');
-            }
-        });
-
-        document.getElementById('close-modal-btn').addEventListener('click', () => {
-            statementModal.classList.add('hidden');
-        });
-
-        statementModal.addEventListener('click', (e) => {
-            if (e.target === statementModal) statementModal.classList.add('hidden');
-        });
-
-        document.getElementById('close-media-btn').addEventListener('click', closeMediaModal);
-
-        mediaModal.addEventListener('click', (e) => {
-            if (e.target === mediaModal) closeMediaModal();
-        });
-
-        searchInput.addEventListener('input', renderTable);
-
-        // Custom Status Filter Dropdown Logic
-        const statusPicker = document.getElementById('status-filter-picker');
-        const statusTrigger = document.getElementById('status-filter-trigger');
-        const statusMenu = document.getElementById('status-filter-menu');
-        const statusLabel = document.getElementById('status-filter-label');
-
-        function closeStatusMenu() {
-            if (!statusPicker || !statusMenu || !statusTrigger) return;
-            statusPicker.classList.remove('is-open');
-            statusMenu.classList.add('hidden');
-            statusTrigger.setAttribute('aria-expanded', 'false');
-        }
-
-        if (statusTrigger && statusMenu) {
-            statusTrigger.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const isOpening = statusMenu.classList.contains('hidden');
-                if (isOpening) {
-                    statusPicker.classList.add('is-open');
-                    statusMenu.classList.remove('hidden');
-                    statusTrigger.setAttribute('aria-expanded', 'true');
-                } else {
-                    closeStatusMenu();
-                }
-            });
-
-            statusMenu.querySelectorAll('.admin-dropdown-option').forEach((option) => {
-                option.addEventListener('click', () => {
-                    statusMenu.querySelectorAll('.admin-dropdown-option').forEach((o) => o.classList.remove('is-selected'));
-                    option.classList.add('is-selected');
-                    filterStatus.value = option.dataset.value;
-                    statusLabel.textContent = option.querySelector('span').textContent;
-                    closeStatusMenu();
-                    renderTable();
-                });
-            });
-        }
-
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('#status-filter-picker')) closeStatusMenu();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeStatusMenu();
-                closeMediaModal();
-                statementModal.classList.add('hidden');
-            }
-        });
-
-        document.getElementById('export-csv-btn').addEventListener('click', () => {
-            const headers = ['ID', 'Full Name', 'Email', 'Phone', 'City', 'Discipline', 'Experience', 'Reel URL', 'Music URL', 'Statement', 'Payment Method', 'GCash Ref', 'Payment Status', 'Status', 'Submitted At'];
-            const csv = [
-                headers.join(','),
-                ...allRows.map(r => [r.id, r.full_name, r.email, r.phone, r.city, r.discipline, r.experience, r.reel_url, r.music_url, r.statement, r.payment_method, r.gcash_ref, r.payment_status, r.status, r.created_at]
-                    .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
-            ].join('\n');
-            const blob = new Blob([csv], { type: 'text/csv' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'LOA-Batch8-Auditions.csv';
-            a.click();
-        });
-
-        function escapeHtml(str) {
-            return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-        }
-
-        checkSession();
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="./admin.js" defer></script>
 </body>
 
 </html>
