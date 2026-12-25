@@ -2683,8 +2683,14 @@ body.admin-page {
     justify-content: center;
   }
 
+  .minimal-footer .monogram-divider,
   .minimal-footer .monogram-text {
-    text-align: left;
+    display: none;
+  }
+
+  .minimal-footer .monogram-mark {
+    font-size: 32px;
+    letter-spacing: 0.04em;
   }
 
   .footer-tagline {
