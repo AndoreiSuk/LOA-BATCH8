@@ -2657,27 +2657,84 @@ body.admin-page {
     box-shadow: none;
   }
 
+  .form-header {
+    justify-content: center;
+    text-align: center;
+    padding: 0 18px;
+  }
+
+  .form-header small {
+    display: none;
+  }
+
+  .minimal-footer {
+    padding: 48px 20px calc(34px + env(safe-area-inset-bottom));
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding-bottom: 28px;
+  }
+
+  .minimal-footer .monogram {
+    justify-content: center;
+  }
+
+  .minimal-footer .monogram-text {
+    text-align: left;
+  }
+
+  .footer-tagline {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  .footer-socials {
+    width: 100%;
+    max-width: 340px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .footer-socials a {
+    justify-content: center;
+    padding: 0 12px;
+    min-height: 46px;
+  }
+
+  .footer-bottom {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding-top: 22px;
+  }
+
+  .back-to-top {
+    padding: 10px 18px;
+    border: 1px solid var(--line-dark);
+    background: rgba(228, 205, 145, 0.04);
+  }
+
   body.admin-page {
     background-attachment: scroll;
   }
 }
 
 @media (max-width: 480px) {
-  .monogram-divider,
-  .monogram-text {
+  .site-header .monogram-divider,
+  .site-header .monogram-text,
+  .admin-header .monogram-divider,
+  .admin-header .monogram-text {
     display: none;
   }
 
   .hero-title {
     font-size: clamp(54px, 14vw, 72px);
-  }
-
-  .form-header {
-    padding: 0 18px;
-  }
-
-  .form-header small {
-    display: none;
   }
 
   .audition-form {
